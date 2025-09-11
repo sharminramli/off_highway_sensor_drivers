@@ -211,7 +211,7 @@ auto to_msg(const LocationAttributes & d, const rclcpp::Time stamp, const std::s
 inline
 sensor_msgs::msg::PointCloud2 to_msg(
   const Locations & locations, const rclcpp::Time & stamp,
-  const std::string & frame_id)
+  const std::string & frame_id, float max_raddist)
 {
   using sensor_msgs::PointCloud2Iterator;
   sensor_msgs::msg::PointCloud2 msg;
@@ -268,6 +268,10 @@ sensor_msgs::msg::PointCloud2 to_msg(
   PointCloud2Iterator<float> idx_azimuth_ambiguity_peer(msg, "idx_azimuth_ambiguity_peer");
 
   for (const auto & l : locations) {
+    if (l.LocData_RadDist_i_j > max_raddist) {
+      continue;
+    }
+
     const float & phi = l.LocData_EleAng_i_j;
     const float & theta = l.LocData_AziAng_i_j;
     float cos_phi = std::cos(phi);

@@ -87,7 +87,7 @@ void DefaultConverter::on_location_data(const LocationData & data)
   auto stamp = decide_on_stamp(data.header.LocData_TimeSts_i, data.header.LocData_TimeStns_i);
 
   if (publisher_locations_->get_subscription_count()) {
-    publisher_locations_->publish(to_msg(data.locations, stamp, frame_id_));
+    publisher_locations_->publish(to_msg(data.locations, stamp, frame_id_, max_raddist_));
   }
 
   publish_tick_diag(data.header, publisher_locations_header_, diag_locations_, stamp);
@@ -146,6 +146,11 @@ void DefaultConverter::declare_and_get_parameters()
     node->declare_parameter("send_ego_vehicle_data", send_ego_vehicle_data_);
   }
   node->get_parameter("send_ego_vehicle_data", send_ego_vehicle_data_);
+
+  if (!node->has_parameter("max_raddist")) {
+    node->declare_parameter("max_raddist", max_raddist_);
+  }
+  node->get_parameter("max_raddist", max_raddist_);
 }
 
 }  // namespace off_highway_premium_radar

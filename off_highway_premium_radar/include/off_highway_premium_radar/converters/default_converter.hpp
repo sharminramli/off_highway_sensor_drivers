@@ -15,6 +15,7 @@
 #pragma once
 
 #include <memory>
+#include <limits>
 #include <string>
 #include <chrono>
 
@@ -138,6 +139,8 @@ private:
   // Parameters
   //! Subscribe to and send ego vehicle data
   bool send_ego_vehicle_data_{false};
+
+  float max_raddist_ {std::numeric_limits<float>::max()};
 
   //! Timer to send sensor sync
   rclcpp::TimerBase::SharedPtr sensor_sync_timer_;

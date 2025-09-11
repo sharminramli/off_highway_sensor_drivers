@@ -20,3 +20,5 @@
 
     # Subscribe to ego vehicle data and send it to sensor
     send_ego_vehicle_data: false
+
+    max_raddist: 5.0
