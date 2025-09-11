@@ -35,5 +35,16 @@ def generate_launch_description():
             output='screen',
             emulate_tty=True,
             parameters=[LaunchConfiguration('params')]
+        ),
+
+        Node(
+            package="tf2_ros",
+            executable="static_transform_publisher",
+            name="radar_to_base_link_broadcaster",
+            arguments=["--z", "1.04",  # m
+                       "--pitch", "0.0",  # rad
+                       "--frame-id", "base_link",
+                       "--child-frame-id", "radar"],
+            output="screen",
         )
     ])

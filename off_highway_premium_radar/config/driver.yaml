@@ -13,7 +13,7 @@
     connect_socket: false
 
     # Frame used for all data
-    frame_id: "base_link"
+    frame_id: "radar"
 
     # Stamp messages with time from sensor if possible for message or with ROS time
     use_sensor_time: false
