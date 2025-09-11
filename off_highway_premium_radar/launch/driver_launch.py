@@ -41,7 +41,7 @@ def generate_launch_description():
             package="tf2_ros",
             executable="static_transform_publisher",
             name="radar_to_base_link_broadcaster",
-            arguments=["--z", "1.04",  # m
+            arguments=["--z", "0.32",  # m
                        "--pitch", "0.0",  # rad
                        "--frame-id", "base_link",
                        "--child-frame-id", "radar"],
