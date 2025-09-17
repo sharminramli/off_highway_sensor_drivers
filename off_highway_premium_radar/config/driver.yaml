@@ -19,6 +19,6 @@
     use_sensor_time: false
 
     # Subscribe to ego vehicle data and send it to sensor
-    send_ego_vehicle_data: false
+    send_ego_vehicle_data: true
 
     max_raddist: 3.0
