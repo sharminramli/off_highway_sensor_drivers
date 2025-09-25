@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument
+from launch.actions import DeclareLaunchArgument, ExecuteProcess
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
@@ -46,6 +46,15 @@ def generate_launch_description():
                        "--pitch", "0.0",  # rad
                        "--frame-id", "front_axle_link",
                        "--child-frame-id", "radar"],
+            output="screen",
+        ),
+
+        ExecuteProcess(
+            cmd=["ros2", "service", "call",
+                 "/off_highway_premium_radar_driver/set_measurement_program",
+                 "off_highway_premium_radar_msgs/srv/MeasurementProgram",
+                 "id: 1"],
+            log_cmd=True,
             output="screen",
         ),
     ])
